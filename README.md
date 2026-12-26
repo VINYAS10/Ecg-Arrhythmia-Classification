@@ -17,7 +17,14 @@ Irregular heartbeats can be missed during long ECG recordings. This project clas
 
 - Moody GB, Mark RG. The impact of the MIT-BIH Arrhythmia Database. IEEE Eng Med Biol Mag. 2001;20(3):45-50.
 - Goldberger AL, et al. PhysioBank, PhysioToolkit, and PhysioNet. Circulation. 2000;101(23):e215-e220.
-  
+  ## Error analysis
+- Supraventricular (S) beats were almost all classified as normal. In record 232 they are premature but shaped much like the patient's other beats.
+- Some premature, wide, upright ventricular beats (record 228) were missed, suggesting limited generalisation across V shapes.
+- Fusion (F) beats were not detected. Training examples came mainly from a single patient.
+- The random forest matched or exceeded the CNN on test macro F1 (0.473 vs 0.466).
+
+![Error examples](results/error_examples.png)
+
 **Status:** in progress
 
 **Disclaimer:** This is a decision-support research prototype. It is not a diagnostic tool and is not for clinical use.
