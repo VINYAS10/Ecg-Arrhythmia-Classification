@@ -12,6 +12,7 @@ Irregular heartbeats can be missed during long ECG recordings. This project clas
 - Error analysis and a Streamlit demo
 
 ## Dataset
+43 recordings with 98,669 labelled beats, about 21.5 hours of ECG.
 [MIT-BIH Arrhythmia Database](https://physionet.org/content/mitdb/1.0.0/) (PhysioNet).
 
 - Moody GB, Mark RG. The impact of the MIT-BIH Arrhythmia Database. IEEE Eng Med Biol Mag. 2001;20(3):45-50.
