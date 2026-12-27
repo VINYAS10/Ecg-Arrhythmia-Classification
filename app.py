@@ -6,6 +6,12 @@ import torch.nn as nn
 
 NAMES = {"N": "Normal", "S": "Supraventricular", "V": "Ventricular", "F": "Fusion"}
 CLASSES = list(NAMES)
+MEANING = {
+    "N": "This beat follows the heart's usual conduction path.",
+    "S": "An unusual beat that starts in the upper chambers of the heart.",
+    "V": "An unusual beat that starts in the lower chambers of the heart.",
+    "F": "A blend of a normal beat and a ventricular beat.",
+}
 
 
 class ECGNet(nn.Module):  # must match the training notebook
@@ -41,6 +47,15 @@ models, mu, sd, data = load()
 st.title("ECG beat classifier")
 st.warning("Research prototype. Not a diagnostic tool and not for clinical use.")
 
+st.write("This demo looks at **one heartbeat at a time** and suggests its type, "
+         "to help a clinician find beats worth reviewing.")
+
+with st.expander("What do the four types mean?", expanded=True):
+    for c in CLASSES:
+        st.markdown(f"**{NAMES[c]}:** {MEANING[c]}")
+    st.markdown("One beat cannot show whether a heart is healthy. If you have chest pain, "
+                "fainting or breathlessness, get medical care now.")
+
 i = st.selectbox("Choose a sample beat (unseen test patients)", range(len(data["y"])),
                  format_func=lambda k: f"Beat {k + 1} (record {data['rec'][k]})")
 
@@ -62,6 +77,9 @@ if pred == "N":
 else:
     st.error(f"Model output: {NAMES[pred]}. Flag for clinician review.")
 
+st.write(f"**What this type means:** {MEANING[pred]}")
+
+st.subheader("Model scores")
 for c, p in zip(CLASSES, probs):
     st.progress(float(p), text=f"{NAMES[c]}: {p:.1%}")
 st.caption("These scores are not calibrated probabilities.")
