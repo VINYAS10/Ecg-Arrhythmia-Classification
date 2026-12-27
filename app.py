@@ -7,7 +7,7 @@ import torch.nn as nn
 NAMES = {"N": "Normal", "S": "Supraventricular", "V": "Ventricular", "F": "Fusion"}
 CLASSES = list(NAMES)
 MEANING = {
-    "N": "This beat follows the heart's usual conduction path.",
+    "N": "Not an early ventricular or supraventricular beat. Includes bundle branch block, so it does not mean a healthy heart.",
     "S": "An unusual beat that starts in the upper chambers of the heart.",
     "V": "An unusual beat that starts in the lower chambers of the heart.",
     "F": "A blend of a normal beat and a ventricular beat.",
