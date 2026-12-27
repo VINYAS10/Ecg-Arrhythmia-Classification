@@ -23,7 +23,7 @@ Irregular heartbeats can be missed during long ECG recordings. This project clas
 - Fusion (F) beats were not detected. Training examples came mainly from a single patient.
 - The random forest matched or exceeded the CNN on test macro F1 (0.473 vs 0.466).
 
-![Error examples](results/error_examples.png)
+![Error examples](error_examples.png)
 
 **Status:** in progress
 
