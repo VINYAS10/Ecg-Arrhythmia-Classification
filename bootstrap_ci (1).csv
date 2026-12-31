@@ -1,0 +1,7 @@
+,point,ci_low,ci_high
+macro_F1,0.466,0.43,0.488
+accuracy,0.938,0.874,0.98
+N_recall,0.993,0.985,0.999
+S_recall,0.004,0.0,0.026
+V_recall,0.826,0.627,0.917
+F_recall,0.0,0.0,0.0
